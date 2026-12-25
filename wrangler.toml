@@ -1,0 +1,8 @@
+name = "abdelrahman-sameh-portfolio"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare R2 bucket binding for portfolio assets
+[[r2_buckets]]
+binding = "PORTFOLIO_ASSETS"
+bucket_name = "abdelrahman-portfolio-assets"

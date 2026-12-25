@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette derived directly from the PinenMFB green dashboard reference */
+  --bg-canvas: #eceeea;
+  --bg-surface: #ffffff;
+  --bg-sage-tint: #cfe0d4;
+  --bg-sage-soft: #e6efe9;
+  --bg-sage-mist: #f3f7f4;
+
+  --pine-950: #042415;
+  --pine-900: #063b22;
+  --pine-850: #08472a;
+  --pine-800: #0b5332;
+  --pine-700: #11663f;
+
+  --emerald-600: #00944b;
+  --emerald-500: #00b25a;
+  --emerald-400: #12c96c;
+  --lime-400: #4ee61c;
+  --lime-pill: #62eb2d;
+
+  --ink-900: #0d1f16;
+  --ink-700: #2a3c33;
+  --ink-600: #4e5d55;
+  --ink-400: #7a8981;
+  --ink-300: #9ba8a1;
+
+  --border-subtle: rgba(6, 59, 34, 0.08);
+  --border-strong: rgba(6, 59, 34, 0.16);
+
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-900);
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-900);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sage-tint: var(--bg-sage-tint);
+  --color-sage-soft: var(--bg-sage-soft);
+  --color-pine-950: var(--pine-950);
+  --color-pine-900: var(--pine-900);
+  --color-pine-850: var(--pine-850);
+  --color-pine-800: var(--pine-800);
+  --color-pine-700: var(--pine-700);
+  --color-emerald-600: var(--emerald-600);
+  --color-emerald-500: var(--emerald-500);
+  --color-emerald-400: var(--emerald-400);
+  --color-lime-400: var(--lime-400);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-900);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature architectural hero grid from layout reference */
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20% 25%;
+}
+
+/* Subtle architectural dot texture from PinenMFB green bento cards */
+.bento-dot-pattern {
+  background-image: radial-gradient(rgba(6, 59, 34, 0.06) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.bento-dot-pattern-dark {
+  background-image: radial-gradient(rgba(74, 222, 128, 0.11) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+/* PinenMFB soft sage vertical gradient card */
+.sage-glass-card {
+  background: linear-gradient(165deg, #dce9e0 0%, #c6dad0 52%, #b5cec1 100%);
+}
+
+/* Signature editorial hero green gradient */
+.hero-pine-gradient {
+  background:
+    radial-gradient(circle at 52% 28%, rgba(0, 178, 90, 0.22) 0%, rgba(6, 59, 34, 0) 56%),
+    radial-gradient(circle at 86% 18%, rgba(17, 102, 63, 0.45) 0%, rgba(6, 59, 34, 0) 46%),
+    linear-gradient(155deg, #0b5332 0%, #063b22 48%, #042817 100%);
+}
+
+/* Elegant scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #b9c9bf;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pine-900);
+}
+
+/* Slow ambient marquee for trusted stack strip */
+@keyframes stack-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stack-in {
+  animation: stack-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth starburst gentle spin on hover */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.starburst-spin {
+  animation: slow-spin 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starburst-spin {
+    animation: none;
+  }
+}
