@@ -28,8 +28,6 @@ const contactSchema = z.object({
     .max(3000),
   // Honeypot field — real users leave this empty
   website: z.string().optional().default(""),
-  // Client timestamp guard against instant bot submissions
-  elapsedMs: z.number().optional(),
 });
 
 // Lightweight in-memory rate limit & duplicate guard per runtime instance
@@ -62,7 +60,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { fullName, email, subject, projectType, message, website, elapsedMs } =
+    const { fullName, email, subject, projectType, message, website } =
       parsed.data;
 
     // 1. Spam protection: honeypot or instant submit
@@ -70,17 +68,6 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { ok: false, code: "SPAM_DETECTED", error: "Submission rejected." },
         { status: 400 }
-      );
-    }
-
-    if (typeof elapsedMs === "number" && elapsedMs < 1500) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: "TOO_FAST",
-          error: "Please take a moment to review your message before sending.",
-        },
-        { status: 429 }
       );
     }
 
