@@ -165,6 +165,7 @@ export async function POST(request: Request) {
         const resendRes = await sendPortfolioInquiryEmail({
           fullName,
           email,
+          subject,
           projectType: `${projectType} — ${subject}`,
           message,
           messageId,
@@ -199,7 +200,7 @@ export async function POST(request: Request) {
           ok: false,
           code: "EMAIL_NOT_CONFIGURED",
           error:
-            "Gmail backend credentials are not configured yet. Add GMAIL_USER and GMAIL_APP_PASSWORD (or Gmail OAuth2 keys) in .env.local to deliver directly to samehboody2@gmail.com.",
+            "Email delivery is not configured yet. Add Gmail App Password settings or a Resend API key in Vercel to deliver messages to samehboody2@gmail.com.",
           storedInSupabase,
         },
         { status: 503 }

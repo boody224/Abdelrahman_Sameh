@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import {
   AlertTriangle,
@@ -28,7 +28,12 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  // Start the anti-bot timer when the form mounts, not when the user clicks Send.
+  // Starting it on submit made every first submission look like a bot.
   const startedAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
   const [feedback, setFeedback] = useState<{
     type: "idle" | "success" | "error";
     text: string;
@@ -51,8 +56,6 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
     e.preventDefault();
     if (submitting) return; // Prevent duplicate clicks
 
-    startedAtRef.current ??= Date.now();
-
     setSubmitting(true);
     setFeedback({ type: "idle", text: "" });
 
@@ -67,7 +70,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
           projectType,
           message,
           website,
-          elapsedMs: Date.now() - startedAtRef.current,
+          elapsedMs: Date.now() - (startedAtRef.current ?? Date.now()),
         }),
       });
       const data = (await res.json()) as {

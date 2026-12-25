@@ -7,6 +7,7 @@ export function isResendConfigured() {
 export async function sendPortfolioInquiryEmail(payload: {
   fullName: string;
   email: string;
+  subject: string;
   projectType: string;
   message: string;
   messageId: string;
@@ -20,15 +21,16 @@ export async function sendPortfolioInquiryEmail(payload: {
   const from =
     process.env.RESEND_FROM_EMAIL ||
     "Abdelrahman Portfolio <onboarding@resend.dev>";
-  const to = process.env.CONTACT_TO_EMAIL || "hello@abdelrahmansameh.dev";
+  const to = process.env.CONTACT_TO_EMAIL || "samehboody2@gmail.com";
 
   const { data, error } = await resend.emails.send({
     from,
     to: [to],
     replyTo: payload.email,
-    subject: `[Portfolio Inquiry] ${payload.projectType} — ${payload.fullName}`,
+    subject: `[Portfolio Inquiry] ${payload.subject} — ${payload.fullName}`,
     text: [
       `New inquiry from ${payload.fullName} (${payload.email})`,
+      `Subject: ${payload.subject}`,
       `Project Type: ${payload.projectType}`,
       `Reference ID: ${payload.messageId}`,
       "",
@@ -39,9 +41,11 @@ export async function sendPortfolioInquiryEmail(payload: {
         <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid rgba(6,59,34,0.1);">
           <div style="background:linear-gradient(135deg,#063B22,#0B5332);padding:24px 28px;color:#FFFFFF;">
             <p style="margin:0;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#4EE61C;">New Portfolio Inquiry</p>
-            <h1 style="margin:8px 0 0;font-size:22px;font-weight:700;">${escapeHtml(payload.projectType)}</h1>
+            <h1 style="margin:8px 0 0;font-size:22px;font-weight:700;">${escapeHtml(payload.subject)}</h1>
           </div>
           <div style="padding:28px;">
+            <p style="margin:0 0 6px;font-size:13px;color:#4E5D55;">Project type</p>
+            <p style="margin:0 0 18px;font-size:15px;font-weight:600;">${escapeHtml(payload.projectType)}</p>
             <p style="margin:0 0 6px;font-size:13px;color:#4E5D55;">From</p>
             <p style="margin:0 0 18px;font-size:15px;font-weight:600;">${escapeHtml(payload.fullName)} &lt;${escapeHtml(payload.email)}&gt;</p>
             <p style="margin:0 0 6px;font-size:13px;color:#4E5D55;">Message</p>
