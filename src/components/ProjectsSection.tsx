@@ -24,16 +24,17 @@ const CATEGORIES = [
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
+  projects?: ProjectItem[];
 }
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({ onSelectProject, projects = PROJECTS }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const prefersReduced = useReducedMotion();
 
   const filtered =
     activeCategory === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
     <section

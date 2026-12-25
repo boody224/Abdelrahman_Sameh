@@ -24,9 +24,11 @@ import type { ImageOverrides } from "@/lib/content";
 interface PortfolioAppProps {
   initialHealth: ServiceHealth;
   initialImages: ImageOverrides;
+  initialProjects: ProjectItem[];
 }
 
-export function PortfolioApp({ initialHealth, initialImages }: PortfolioAppProps) {
+export function PortfolioApp({ initialHealth, initialImages, initialProjects }: PortfolioAppProps) {
+  const projects = initialProjects.length ? initialProjects : PROJECTS;
   const [searchOpen, setSearchOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,12 +59,12 @@ export function PortfolioApp({ initialHealth, initialImages }: PortfolioAppProps
 
   const handleNextProject = () => {
     if (!selectedProject) return;
-    const idx = PROJECTS.findIndex((p) => p.id === selectedProject.id);
-    setSelectedProject(PROJECTS[(idx + 1) % PROJECTS.length]);
+    const idx = projects.findIndex((p) => p.id === selectedProject.id);
+    setSelectedProject(projects[(idx + 1) % projects.length]);
   };
 
   const handleSelectProjectBySlug = (slug: string) => {
-    const found = PROJECTS.find((p) => p.slug === slug);
+    const found = projects.find((p) => p.slug === slug);
     if (found) setSelectedProject(found);
   };
 
@@ -78,7 +80,7 @@ export function PortfolioApp({ initialHealth, initialImages }: PortfolioAppProps
 
         <ImpactBento />
 
-        <ProjectsSection onSelectProject={setSelectedProject} />
+        <ProjectsSection projects={projects} onSelectProject={setSelectedProject} />
 
         <ServicesAndStack health={initialHealth} onNotify={showToast} />
 
