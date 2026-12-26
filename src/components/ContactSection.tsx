@@ -104,7 +104,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
     } catch {
       setFeedback({
         type: "error",
-        text: "Network error — the message was NOT sent. Please check your connection or use Gmail / WhatsApp.",
+        text: "Network error — the message was NOT sent. Please check your connection and try again.",
       });
     } finally {
       setSubmitting(false);
@@ -269,7 +269,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
                 >
                   {submitting ? (
                     <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> Sending to Gmail...
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> Sending securely...
                     </>
                   ) : (
                     <>
@@ -305,7 +305,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
                             href={mailtoFallback}
                             className="inline-flex items-center gap-1 font-semibold text-[#063B22] underline hover:text-[#00B25A]"
                           >
-                            <Mail className="h-3 w-3" /> Open in Gmail app instead
+                            <Mail className="h-3 w-3" /> Email me directly instead
                           </a>
                         )}
                       </div>
@@ -333,7 +333,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
                 <p className="mt-5 max-w-lg text-sm sm:text-base leading-relaxed text-[#D2E4D9]">
                   Whether you are launching a new Next.js SaaS product, migrating
                   media to Cloudflare R2, wiring Paddle billing, or scaling SEO for
-                  Google Search — send a message straight to my Gmail or reach out
+                  Google Search — send a message straight to my inbox or reach out
                   on phone / WhatsApp.
                 </p>
               </Reveal>
@@ -350,7 +350,7 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
-                <span>{copiedEmail ? "Copied Gmail!" : DEVELOPER.email}</span>
+                <span>{copiedEmail ? "Copied email!" : DEVELOPER.email}</span>
               </button>
 
               <button
@@ -384,8 +384,8 @@ export function ContactSection({ images }: { images?: ImageOverrides }) {
               </p>
               <p className="text-xs leading-relaxed text-[#BDD3C6]">
                 Every build ships with strict TypeScript, responsive motion
-                design, Open SEO schema, Sentry error boundaries, and zero-bloat
-                performance budgets.
+                design, secure server-side delivery, and zero-bloat performance
+                budgets.
               </p>
             </Reveal>
           </div>

@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { sendPortfolioInquiryEmail } from "@/lib/resend/client";
-import { sendViaGmail, isGmailConfigured } from "@/lib/gmail/client";
 import { captureSentryException } from "@/lib/sentry";
 
 const contactSchema = z.object({
@@ -26,8 +25,8 @@ const contactSchema = z.object({
     .trim()
     .min(10, "Please share a few details about your project (10+ characters).")
     .max(3000),
-  // Honeypot field — real users leave this empty
-  website: z.string().optional().default(""),
+  // Honeypot field — real users leave this empty.
+  website: z.string().max(200).optional().default(""),
 });
 
 // Lightweight in-memory rate limit & duplicate guard per runtime instance
@@ -106,7 +105,6 @@ export async function POST(request: Request) {
     const messageId = crypto.randomUUID();
     let storedInSupabase = false;
     let deliveredProvider: string | null = null;
-    let emailError: string | null = null;
 
     // 4. Persist to Supabase if configured (best effort alongside real email delivery)
     const supabase = createSupabaseAdminClient();
@@ -126,71 +124,46 @@ export async function POST(request: Request) {
       }
     }
 
-    // 5. Real email delivery: Gmail API OAuth2 / Gmail SMTP -> Resend fallback
-    if (isGmailConfigured()) {
-      try {
-        const gmailRes = await sendViaGmail({
-          fullName,
-          email,
-          subject,
-          projectType,
-          message,
-          messageId,
-        });
-        if (gmailRes) {
-          deliveredProvider = gmailRes.provider;
-        }
-      } catch (err) {
-        emailError =
-          err instanceof Error ? err.message : "Gmail delivery failed.";
-        captureSentryException(err, { route: "/api/contact", step: "gmail" });
-      }
-    }
-
-    if (!deliveredProvider && process.env.RESEND_API_KEY) {
-      try {
-        const resendRes = await sendPortfolioInquiryEmail({
-          fullName,
-          email,
-          subject,
-          projectType: `${projectType} — ${subject}`,
-          message,
-          messageId,
-        });
-        if (resendRes.sent) {
-          deliveredProvider = "resend";
-        }
-      } catch (err) {
-        emailError =
-          err instanceof Error ? err.message : "Email delivery failed.";
-        captureSentryException(err, { route: "/api/contact", step: "resend" });
-      }
-    }
-
-    // NEVER pretend the message was sent if no backend mail provider succeeded
-    if (!deliveredProvider) {
-      if (emailError) {
-        return NextResponse.json(
-          {
-            ok: false,
-            code: "DELIVERY_FAILED",
-            error:
-              "Your message could not be delivered right now. Please try again or reach out directly via Gmail or WhatsApp.",
-            storedInSupabase,
-          },
-          { status: 502 }
-        );
-      }
-
+    // 5. Real email delivery through Resend only.
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL) {
       return NextResponse.json(
         {
           ok: false,
           code: "EMAIL_NOT_CONFIGURED",
-          error:
-            "Email delivery is not configured yet. Add Gmail App Password settings or a Resend API key in Vercel to deliver messages to samehboody2@gmail.com.",
+          error: "Email delivery is not configured yet. Please try again later.",
           storedInSupabase,
         },
         { status: 503 }
+      );
+    }
+
+    try {
+      const resendRes = await sendPortfolioInquiryEmail({
+        fullName,
+        email,
+        subject,
+        projectType: `${projectType} — ${subject}`,
+        message,
+        messageId,
+      });
+      if (resendRes.sent) {
+        deliveredProvider = "resend";
+      }
+    } catch (err) {
+      captureSentryException(err, { route: "/api/contact", step: "resend" });
+    }
+
+    // NEVER pretend the message was sent if no backend mail provider succeeded
+    if (!deliveredProvider) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "DELIVERY_FAILED",
+          error:
+            "Your message could not be delivered right now. Please try again later or email me directly.",
+          storedInSupabase,
+        },
+        { status: 502 }
       );
     }
 
@@ -206,7 +179,7 @@ export async function POST(request: Request) {
         storedInSupabase,
       },
       summary:
-        "Message delivered straight to Abdelrahman's Gmail inbox. Expect a reply soon!",
+        "Message delivered to Abdelrahman's inbox. Expect a reply soon!",
     });
   } catch (error) {
     captureSentryException(error, { route: "/api/contact" });

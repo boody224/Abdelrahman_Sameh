@@ -18,25 +18,20 @@ An editorial, forest-green & emerald interactive full-stack portfolio built with
 4. **Projects & Stack Hierarchy**:
    - Animated `layoutId` category filters, smooth `AnimatePresence` transitions, 3D tilt hover sheen, and direct **Code** / **Live** links.
    - Core/primary technologies highlighted in deep forest green inside the 13-tool matrix.
-5. **Real Gmail Backend Contact Form** (`src/lib/gmail/client.ts`, `src/app/api/contact/route.ts`):
+5. **Real Resend Contact Form** (`src/lib/resend/client.ts`, `src/app/api/contact/route.ts`):
    - Server-side Zod validation, honeypot spam field, minimum submit-time guard, per-IP rate limiting, duplicate submission lock, and honest error reporting (never fakes delivery if email isn't configured or fails).
 
-## Gmail Setup (Choose Option A or Option B)
+## Resend Contact Form Setup
 
-Copy `.env.example` to `.env.local`:
+Copy `.env.example` to `.env.local` and set these server-side variables:
 
-### Option A — Gmail App Password SMTP (Fastest, 2 minutes)
-1. Enable 2-Step Verification on your Google Account (`samehboody2@gmail.com`).
-2. Create an App Password at Google Account → Security → App Passwords.
-3. Add to `.env.local`:
-   ```env
-   GMAIL_USER=samehboody2@gmail.com
-   GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
-   CONTACT_TO_EMAIL=samehboody2@gmail.com
-   ```
+```env
+RESEND_API_KEY=re_xxxxxxxxx
+CONTACT_EMAIL=samehboody2@gmail.com
+RESEND_FROM_EMAIL=Portfolio <onboarding@resend.dev>
+```
 
-### Option B — Gmail API OAuth2
-Add `GMAIL_USER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN` to `.env.local`. The backend automatically prioritizes Gmail OAuth2 when all 4 are present.
+For production, verify a domain in Resend and set `RESEND_FROM_EMAIL` to an address on that domain. Never prefix these variables with `NEXT_PUBLIC_`.
 
 ## Running Locally
 

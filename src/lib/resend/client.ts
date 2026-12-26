@@ -21,7 +21,10 @@ export async function sendPortfolioInquiryEmail(payload: {
   const from =
     process.env.RESEND_FROM_EMAIL ||
     "Abdelrahman Portfolio <onboarding@resend.dev>";
-  const to = process.env.CONTACT_TO_EMAIL || "samehboody2@gmail.com";
+  const to = process.env.CONTACT_EMAIL;
+  if (!to) {
+    throw new Error("CONTACT_EMAIL is not configured.");
+  }
 
   const { data, error } = await resend.emails.send({
     from,
