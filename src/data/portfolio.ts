@@ -105,8 +105,8 @@ export const DEVELOPER = {
   heroTagline:
     "I BUILD MODERN WEB APPLICATIONS AND SAAS PRODUCTS, TURNING IDEAS INTO FUNCTIONAL, SCALABLE DIGITAL EXPERIENCES.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://abdelrahmansameh.dev",
-  github: "https://github.com/abdelrahmansameh",
-  linkedin: "https://linkedin.com/in/abdelrahmansameh",
+  github: "https://github.com/boody224",
+  linkedin: "https://www.linkedin.com/in/abd-el-rahmen-s-b28238340",
   twitter: "https://x.com/abdelrahmansameh",
 };
 
