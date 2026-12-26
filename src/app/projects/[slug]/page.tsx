@@ -148,14 +148,16 @@ export default async function ProjectDetailPage({
             ))}
           </div>
           <div className="flex gap-2.5">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#063B22] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0B5332] transition"
-            >
-              Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#063B22] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0B5332] transition"
+              >
+                Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
             <a
               href={project.repoUrl}
               target="_blank"

@@ -186,16 +186,18 @@ export function ProjectsSection({ onSelectProject, projects = PROJECTS }: Projec
                           >
                             <GithubIcon className="h-3 w-3" /> Code
                           </a>
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            aria-label={`${project.title} live demo`}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#063B22] px-2.5 py-1 text-white hover:bg-[#00B25A] transition"
-                          >
-                            Live <ArrowUpRight className="h-3 w-3" />
-                          </a>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              aria-label={`${project.title} live demo`}
+                              className="inline-flex items-center gap-1 rounded-full bg-[#063B22] px-2.5 py-1 text-white hover:bg-[#00B25A] transition"
+                            >
+                              Live <ArrowUpRight className="h-3 w-3" />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
